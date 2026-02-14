@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lope lope</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <audio id="bg-music" loop autoplay>
+  <source src="song.mp4" type="audio/mpeg">
+</audio>
+
+  <div class='left'>
+    <div style='padding-right:68px'>
+      <div></div>
+      <div></div>
+    </div>
+    <div style='padding-right:34px'>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+    </div>
+  </div>
+  <div class='right'>
+    <div style='padding-left:34px'>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+      <div></div>
+    </div>
+    <div>
+      <div></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+ <div class="btn-container">
+  <a href="index3.html" class="btn">next</a>
+    </div>
+
+<script>
+  const music = document.getElementById("bg-music");
+
+  // Ambil waktu terakhir saat halaman dibuka
+  window.addEventListener("load", () => {
+    const savedTime = localStorage.getItem("musicTime");
+    if (savedTime) {
+      music.currentTime = savedTime;
+    }
+  });
+
+  // Simpan waktu sebelum pindah halaman
+  window.addEventListener("beforeunload", () => {
+    localStorage.setItem("musicTime", music.currentTime);
+  });
+
+  // Auto play setelah klik pertama (anti blokir browser)
+  document.addEventListener("click", function () {
+    music.play().catch(() => {});
+  }, { once: true });
+</script>
+
+
+</body>
+
+</html>

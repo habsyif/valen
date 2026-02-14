@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Valentine's Day Syifa</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+  <iframe src="music.html" allow="autoplay" style="display:none;" id="music-frame"></iframe>
+
+  <audio id="bg-music" loop autoplay>
+  <source src="song.mp4" type="audio/mpeg">
+</audio>
+
+
+  <!-- BACKGROUND HEARTS -->
+  <css-doodle class="background-hearts">
+    :doodle {
+      @grid: 10 / 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    background: @pick(#ff0198, #8156a8, #ff6d00, #ff75e4);
+
+    transform: translate(
+      @rand(-50vw, 50vw),
+      @rand(-50vh, 50vh)
+    );
+
+    @size: 3.5vmin;
+    @shape: heart;
+    @place-cell: 50% 50%;
+
+    animation: explosion calc(@rand(2s, 5s)) infinite reverse;
+
+    @keyframes explosion {
+      0% { opacity: 0; }
+      70% { opacity: 1; }
+      100% { transform: translate(0, 0); }
+    }
+  </css-doodle>
+
+  <!-- MAIN CENTER WRAPPER -->
+  <div class="main-wrapper">
+
+    <div class="envlope-wrapper">
+      <div id="envelope" class="close">
+
+        <div class="front flap"></div>
+        <div class="front pocket"></div>
+
+        <div class="letter">
+          <div class="words line1">To: Syifa</div>
+          <div class="words line2">Happy Valentine's Day</div>
+          <div class="words line3">hari ini manis</div>
+          <div class="words line4">tapi kamu lebih manis</div>
+        </div>
+
+        <div class="hearts">
+          <div class="heart a1"></div>
+          <div class="heart a2"></div>
+          <div class="heart a3"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- OPEN CLOSE BUTTON -->
+    <div class="reset">
+      <button id="open">Open</button>
+      <button id="reset">Close</button>
+    </div>
+
+  </div>
+
+  <!-- NAVIGATION BUTTON -->
+  <div class="btn-container">
+    <a href="index.html" class="btn">back</a>
+    <a href="index2.html" class="btn">next</a>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="script2.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/css-doodle/0.5.1/css-doodle.min.js"></script>
+
+<script>
+  const music = document.getElementById("bg-music");
+
+  // Ambil waktu terakhir saat halaman dibuka
+  window.addEventListener("load", () => {
+    const savedTime = localStorage.getItem("musicTime");
+    if (savedTime) {
+      music.currentTime = savedTime;
+    }
+  });
+
+  // Simpan waktu sebelum pindah halaman
+  window.addEventListener("beforeunload", () => {
+    localStorage.setItem("musicTime", music.currentTime);
+  });
+
+  // Auto play setelah klik pertama (anti blokir browser)
+  document.addEventListener("click", function () {
+    music.play().catch(() => {});
+  }, { once: true });
+</script>
+
+
+</body>
+</html>
